@@ -952,7 +952,7 @@ class GailRiskCalculator:
         for k in range(108):    # really is NumCovPattInGailModel / 2
             # /* col2: indicator for age */
             r8iTox2[k, 1] = np.float64(0.0)
-            r8iTox2[108 + k, 1] = np.float(1.0)
+            r8iTox2[108 + k, 1] = float(1.0)
 
         for j in range(1, 3):       # note, since we always subtract 1 from j and k, we could zero base these
             # /* col3: age menarchy cate */
@@ -1200,7 +1200,7 @@ class GailRiskCalculator:
 if __name__ == '__main__':
     gailMod = GailRiskCalculator()
     gailMod.Initialize()
-    print gailMod.CalculateRisk(1,  # riskIndex int    [1 = Abs, 2 = Ave]
+    print(gailMod.CalculateRisk(1,  # riskIndex int    [1 = Abs, 2 = Ave]
                   35,  # CurrentAge int    [t1]
                   40,  # ProjectionAge int    [t2]
                   0,  # AgeIndicator int    [i0]
@@ -1212,4 +1212,4 @@ if __name__ == '__main__':
                   1,  # int    [ihyp]  HyperPlasia
                   np.float64(1.82),  # double [rhyp]  RHyperPlasia
                   1  # irace int    [race]
-                  )
+                ))

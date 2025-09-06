@@ -82,7 +82,7 @@ def doGailCalc():
             if request.json['ihyp'] == 0:
                 rhyp = np.float64(0.93)
             elif request.json['ihyp'] == 1:
-                rhyp = np.float(1.82)
+                rhyp = float(1.82)
 
         fiveYearABS = calc.CalculateAbsoluteRisk(request.json['age'],
                                                  request.json['age'] + 5,

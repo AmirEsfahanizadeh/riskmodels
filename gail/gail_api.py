@@ -151,7 +151,7 @@ class GailAPI:
 
     def run(self, inputs):
         errors = self.validate_inputs(inputs)
-        print len(errors.keys())
+        print(len(errors.keys()))
         return_obj = {"code": 200}
         ra_obj = None
         # print "out_of_bounds" not in errors.keys()
@@ -174,7 +174,7 @@ class GailAPI:
             if inputs['ihyp'] == 0:
                 rhyp = np.float64(0.93)
             elif inputs['ihyp'] == 1:
-                rhyp = np.float(1.82)
+                rhyp = float(1.82)
         # The rhyp computed here doesn't get used by the following functions - SRM: 3-23-2017
         # The age_indicator doesn't get used by the following either. - SRM: 3-23-2017
         fiveYearABS = self.calc.CalculateAbsoluteRisk(inputs['age'],
