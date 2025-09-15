@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  riskmodels-api:
+    container_name: riskmodels-api
+    build: .
+    restart: always
+#    command: uwsgi --http 0.0.0.0:5000 --master -p 1 -w app:app
+    environment:
+      SECRET_KEY: f502c8e1-f4b2-486a-aeb4-85e427a46613
+      JWT_SECRET_KEY: RbXAh3yIaUBJfDh=wtYs-cTPK?EnwG!JGrFgGhYOdqsy/!h2RXZ1PPaAkIGmrA7F
+      CACHE_ENABLED: 1
+      CACHE_TYPE: RedisCache
+      # DATABASE_TYPE: postgresql
+      # DATABASE_HOST: landa-db       # Connect to root-level Postgres
+      # DATABASE_PORT: 5432
+      # DATABASE_USER: postgres
+      # DATABASE_PASS: gofuckYourselfAUG!2024
+      # DATABASE_DB: riskmodels-db      # Project-specific DB in shared container
+      FLASK_DEBUG: 1
+      FLASK_CONFIG: development
+      FLASK_APP: calculators.py
+      LISTEN_HOST: 0.0.0.0
+      LISTEN_PORT: 5000
+      LOG_LEVEL: INFO
+      UPDATE_DAYS_TOKEN: zdMBOJi9f4WlkHuPai4RRwkM6pryEp
+      FILE_UPLOAD_TOKEN: P5boWPJXxrRDlGvtBuP7a5GOoXY8wo
+    ports:
+      - "5030:5000"
+    networks:
+      - landa_network
+
+# Optional Redis section is removed since you don’t use it yet
+
+networks:
+  landa_network:
+    external: true

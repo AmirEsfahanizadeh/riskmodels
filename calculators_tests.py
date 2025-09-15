@@ -85,7 +85,7 @@ class CalculatorsTestCase(unittest.TestCase):
                 utils.roundLikeNCI(cgvLifetimeRiskAVE))
 
     def test_bad_calc_name(self):
-        print "Testing Unknown Calculator Name (For v2.0)"
+        print("Testing Unknown Calculator Name (For v2.0)")
         # test getting the docs for a bad calc
         rv = self.app.get('/api/v2.0/bad_calc')
         assert rv.status_code == 501
@@ -95,7 +95,7 @@ class CalculatorsTestCase(unittest.TestCase):
         assert rv.status_code == 501
 
     def test_gail_calc_doc(self):
-        print "Testing GAIL Doc URLs (For v2.0)"
+        print("Testing GAIL Doc URLs (For v2.0)")
         rv = self.app.get('/api/v2.0/gail')
         assert rv.status_code == 200
         assert "VisExcell API For GAIL - version 2.0" in rv.get_data()
@@ -104,7 +104,7 @@ class CalculatorsTestCase(unittest.TestCase):
         assert rv.mimetype == "application/json"
 
     def test_gail_calc_post(self):
-        print "Testing getting GAIL results for (v2.0)"
+        print("Testing getting GAIL results for (v2.0)")
         post_data = {
             "age": 48,
             "menarch_age": 2,
@@ -132,7 +132,7 @@ class CalculatorsTestCase(unittest.TestCase):
     # TODO: Add bad post data to check error responses
 
     def test_unknown_biopsies(self):
-        print "Testing for unknown biopsy bug (using v1.0)"
+        print("Testing for unknown biopsy bug (using v1.0)")
         post_data = {
             "age": 40,
             "menarch_age": 2,
@@ -176,7 +176,7 @@ class CalculatorsTestCase(unittest.TestCase):
                     self.assertEqual((fyr, fyra, ltr, ltra),(nci_fyr,nci_fyra,nci_ltr,nci_ltra), "Inputs: %r" % post_data)
 
     def test_calculations_valid_inputs(self):
-        print "Testing for valid inputs (using v1.0)"
+        print("Testing for valid inputs (using v1.0)")
         test_inputs = [{"age": 42, "menarch_age": 2, "live_birth_age": 0, "ever_had_biopsy": 0, "num_biopsy": 0, "first_deg_relatives": 0, "ihyp": 99, "race": 1},
                        {"age": 50, "menarch_age": 2, "live_birth_age": 0, "ever_had_biopsy": 0, "num_biopsy": 0, "first_deg_relatives": 0, "ihyp": 99, "race": 1},
                        {"age": 68, "menarch_age": 2, "live_birth_age": 0, "ever_had_biopsy": 0, "num_biopsy": 0, "first_deg_relatives": 0, "ihyp": 99, "race": 1},

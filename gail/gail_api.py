@@ -1,3 +1,4 @@
+# Gail model risk calculator API
 import gail as gail_calc
 from RiskAssessment import BasicRiskAssessment as assessment
 import numpy as np

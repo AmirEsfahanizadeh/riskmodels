@@ -1,3 +1,4 @@
+# Gail model risk calculator
 import numpy as np
 
 class GailRiskCalculator:
